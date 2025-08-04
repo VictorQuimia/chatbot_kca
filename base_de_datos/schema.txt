@@ -1,0 +1,95 @@
+📂 Tabla: clientes
+  📌 Columnas:
+    - id_cliente (int(11)) Key: PRI
+    - nombre_empresa (varchar(255)) Key: ---
+    - nombre_titular (varchar(255)) Key: ---
+    - NIT (varchar(50)) Key: UNI
+    - actividad_economica (varchar(255)) Key: ---
+    - contacto (varchar(100)) Key: ---
+    - direccion (varchar(255)) Key: ---
+    - estado (enum('Activo','Inactivo')) Key: MUL
+  🔗 Claves Foráneas: Ninguna
+
+📂 Tabla: compras_mensuales
+  📌 Columnas:
+    - id_compra (int(11)) Key: PRI
+    - id_cliente (int(11)) Key: MUL
+    - fecha (date) Key: MUL
+    - monto (decimal(12,2)) Key: ---
+  🔗 Claves Foráneas:
+    - id_cliente → clientes.id_cliente
+
+📂 Tabla: facturas
+  📌 Columnas:
+    - id_factura (int(11)) Key: PRI
+    - id_cliente (int(11)) Key: MUL
+    - fecha (date) Key: MUL
+    - monto_total (decimal(10,2)) Key: ---
+    - tipo_factura (varchar(100)) Key: ---
+  🔗 Claves Foráneas:
+    - id_cliente → clientes.id_cliente
+
+📂 Tabla: impuestos
+  📌 Columnas:
+    - id_impuesto (int(11)) Key: PRI
+    - id_cliente (int(11)) Key: MUL
+    - fecha (date) Key: MUL
+    - tipo_impuesto (enum('IVA','IT','IUE')) Key: ---
+    - monto (decimal(10,2)) Key: ---
+    - pagado (enum('Sí','No')) Key: ---
+  🔗 Claves Foráneas:
+    - id_cliente → clientes.id_cliente
+
+📂 Tabla: mensajes_chat
+  📌 Columnas:
+    - id_mensaje (int(11)) Key: PRI
+    - id_usuario_chat (int(11)) Key: MUL
+    - mensaje (text) Key: ---
+    - respuesta_chat (text) Key: ---
+    - fecha (datetime) Key: MUL
+    - tipo_usuario (enum('Cliente','Prospecto')) Key: ---
+  🔗 Claves Foráneas:
+    - id_usuario_chat → usuarios_chat.id_usuario_chat
+
+📂 Tabla: posibles_clientes
+  📌 Columnas:
+    - id_posible_cliente (int(11)) Key: PRI
+    - nombre (varchar(255)) Key: ---
+    - contacto (varchar(100)) Key: ---
+    - empresa (varchar(255)) Key: ---
+    - NIT (varchar(50)) Key: UNI
+    - actividad_economica (varchar(255)) Key: ---
+    - fuente_captacion (varchar(100)) Key: ---
+  🔗 Claves Foráneas: Ninguna
+
+📂 Tabla: saldo_credito_fiscal
+  📌 Columnas:
+    - id_saldo (int(11)) Key: PRI
+    - id_cliente (int(11)) Key: MUL
+    - fecha (date) Key: ---
+    - monto (decimal(12,2)) Key: ---
+  🔗 Claves Foráneas:
+    - id_cliente → clientes.id_cliente
+
+📂 Tabla: usuarios_chat
+  📌 Columnas:
+    - id_usuario_chat (int(11)) Key: PRI
+    - nombre (varchar(255)) Key: ---
+    - contacto (varchar(100)) Key: ---
+    - tipo_usuario (enum('Cliente','Prospecto')) Key: ---
+    - telegram_id (varchar(255)) Key: UNI
+    - id_cliente (int(11)) Key: MUL
+    - id_posible_cliente (int(11)) Key: MUL
+  🔗 Claves Foráneas:
+    - id_cliente → clientes.id_cliente
+    - id_posible_cliente → posibles_clientes.id_posible_cliente
+
+📂 Tabla: ventas_mensuales
+  📌 Columnas:
+    - id_venta (int(11)) Key: PRI
+    - id_cliente (int(11)) Key: MUL
+    - fecha (date) Key: MUL
+    - monto (decimal(12,2)) Key: ---
+  🔗 Claves Foráneas:
+    - id_cliente → clientes.id_cliente
+    

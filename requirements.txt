@@ -1,0 +1,10 @@
+langchain
+langchain-openai
+langchain-experimental
+openai
+pinecone-client
+python-dotenv
+sqlalchemy
+mysql-connector-python
+redis
+requests
